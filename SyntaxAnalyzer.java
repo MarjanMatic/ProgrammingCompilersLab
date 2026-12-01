@@ -132,7 +132,6 @@ public class SyntaxAnalyzer {
 		
 		do {
 			int top = stack.peek();
-			System.out.println("index: " + next.m_index);
 			var entry = getMatrixEntry(top, next.m_index);
 			
 			switch(entry.type) {
@@ -141,9 +140,8 @@ public class SyntaxAnalyzer {
 				next = lexer.next_token();
 				break;
 			case RULE:
-				int el = stack.pop();
+				stack.pop();
 				int index = entry.ruleIndex;
-				System.out.println("Rule index: " + index);
 				for (int i=RULES[index].length - 1;i>=0;i--)
 					stack.push(RULES[index][i]);
 				break;
@@ -151,7 +149,6 @@ public class SyntaxAnalyzer {
 				success = true;
 				break;
 			case ERR:
-				System.out.println("Got err");
 			default:
 				error = true;
 				break;
@@ -163,7 +160,7 @@ public class SyntaxAnalyzer {
 	
 	public static void main(String[] args) {
 		if (args.length == 0) {
-			System.out.println("Niste uneli putanju do fajla");
+			System.out.println("You need to pass input file as argument");
 			return;
 		}
 		
@@ -171,7 +168,7 @@ public class SyntaxAnalyzer {
 			SyntaxAnalyzer sa = new SyntaxAnalyzer(reader);
 			System.out.println(sa.SA_LL1());
 		} catch(IOException e) {
-			System.out.println("Greska pri otvaranju fajla: " + e.getMessage());
+			System.out.println("File error: " + e.getMessage());
 		}
 	}
 }
