@@ -1,0 +1,2 @@
+// valid example
+for a in [b, c] apply a
